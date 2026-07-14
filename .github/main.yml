@@ -1,0 +1,13 @@
+name: Pipeline con CodeBuild
+on: [push]
+
+jobs:
+  prueba-aws:
+    runs-on: codebuild-mi-runner-proyecto-${{ github.run_id }}-${{ github.run_attempt }}
+    
+    steps:
+      - name: Clonar codigo en AWS
+        uses: actions/checkout@v4
+
+      - name: Ejecutar script de prueba
+        run: python app.py
